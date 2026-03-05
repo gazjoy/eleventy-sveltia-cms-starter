@@ -12,7 +12,7 @@ backend:
   branch: master
 
 # The folder used to store uploaded images
-media_folder: "assets/img"
+media_folder: "_site/assets/img"
 
 # The CMS collections and their fields
 collections:
@@ -61,6 +61,7 @@ collections:
     label_singular: "Author"
     icon: "person"
     folder: "authors"
+    media_folder: /src/assets/example
     create: true
     slug: "{{slug}}"
     fields:
@@ -86,3 +87,21 @@ collections:
           - { label: "Site Title", name: "title", widget: "string", hint: "Your site's title, used for branding and SEO." }
           - { label: "Site Description", name: "description", widget: "text", hint: "Your site's description, used for SEO." }
           - { label: "Site URL", name: "url", widget: "string", hint: "Your live site's full URL." }
+  - name: "coaches"
+    label: "Coaches"
+    label_singular: "Coach"
+    label_plural: "Coaches"
+    icon: "person"
+    folder: "coaches"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - label: "Image"
+        name: "image"
+        widget: "image"
+        hint: "Upload an image for this coach (max. 1MB). You can also use an image URL."
+        media_library:
+          config:
+            max_file_size: 1024000 # maximum image file size in bytes
+      - { label: "Description", name: "body", widget: "markdown", hint: "Plain text, Markdown, and HTML formatting is supported. See the Markdown cheat sheet: https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet" }

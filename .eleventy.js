@@ -10,23 +10,29 @@ module.exports = function(eleventyConfig) {
 
   // https://www.11ty.dev/docs/plugins/image/
   eleventyConfig.addShortcode("generateImage", async function(src, alt, sizes) {
-    
-    let metadata = await Image(src, {
+    const safeAlt = (alt != null && alt !== "") ? String(alt) : "Image";
+    if (!src || typeof src !== "string") {
+      return "";
+    }
+    // Data URLs can't be processed by eleventy-img; output a simple img tag
+    if (src.startsWith("data:")) {
+      return `<img src="${src}" alt="${safeAlt.replace(/"/g, "&quot;")}" loading="lazy" decoding="async"${sizes ? ` sizes="${sizes}"` : ""}>`;
+    }
+    // Leading slash means URL path; use project-relative path for the filesystem
+    const filePath = src.startsWith("/") && !src.startsWith("//") ? "." + src : src;
+    let metadata = await Image(filePath, {
       widths: [500, 1000, "auto"],
       formats: ["avif", "jpeg"],
       urlPath: "/assets/img/",
       outputDir: "./_site/assets/img/"
     });
-
-    let imageAttributes = {
-      alt,
-      sizes,
+    const imageAttributes = {
+      alt: safeAlt,
+      sizes: sizes || undefined,
       loading: "lazy",
       decoding: "async",
     };
-    
     return Image.generateHTML(metadata, imageAttributes);
-  
   });
 
   // Eleventy Navigation https://www.11ty.dev/docs/plugins/navigation/
@@ -54,6 +60,10 @@ module.exports = function(eleventyConfig) {
       return coll;
     }, {});
   });
+
+  eleventyConfig.addCollection("coaches", (collectionApi) => {
+		return collectionApi.getFilteredByTag("coaches");
+	});
 
   // Date formatting (human readable)
   eleventyConfig.addFilter("readableDate", dateObj => {

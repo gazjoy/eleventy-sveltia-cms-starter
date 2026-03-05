@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+section: coaches
+permalink: /coaches/index.html
+---
+This is coaches.njk 
+<h1>{{ title }}</h1>
+
+{{ layoutContent | safe }}
+
+{% set coachesList = collections.coaches %}
+
+{% if coachesList.length >= 1 %}
+	<p>{{ coachesList.length }} {{ "coach" | pluralize(coachesList.length) }}</p>
+{% endif %}
+
+<section>
+
+	{% for coach in coachesList | reverse %}
+
+		<article>
+
+			<a href="{{ coach.url | url }}">
+
+
+
+				<h3>{{ coach.data.name }}</h3>
+				
+			</a>
+			
+			<time datetime="{{ coach.date | machineDate }}">
+				<small>{{ coach.date | readableDate }}</small>
+			</time>
+
+		</article>
+
+        
+	{% endfor %}
+</section>
+
+here

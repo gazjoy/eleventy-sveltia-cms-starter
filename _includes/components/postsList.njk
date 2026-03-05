@@ -11,10 +11,10 @@
 			<a href="{{ post.url | url }}">
 
 				{% if post.data.image %}
-					{% generateImage post.data.image, (post.data.imageAltText or post.data.title), "90vw" %}
+					{% generateImage post.data.image, (post.data.imageAltText or post.data.title or post.data.name), "90vw" %}
 				{% endif %}
 
-				<h3>{{ post.data.title }}</h3>
+				<h3>{{ post.data.title or post.data.name }}</h3>
 				
 			</a>
 			
